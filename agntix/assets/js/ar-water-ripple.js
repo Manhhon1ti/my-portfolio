@@ -62,16 +62,24 @@
         /* ─── Canvas overlay ─── */
         var canvas = document.createElement('canvas');
         canvas.style.cssText = [
-            'position:absolute', 'top:0', 'left:0',
+            'position:absolute', 'inset:0',
             'width:100%', 'height:100%',
             'pointer-events:none',
-            'z-index:3',
+            'z-index:-1',
             'opacity:0',
             'transition:opacity 0.5s ease'
         ].join(';');
         container.style.position = 'relative';
         container.style.overflow = 'hidden';
         container.appendChild(canvas);
+
+        // Set fixed attributes so the canvas matches requested markup
+        try {
+            canvas.setAttribute('width', '680');
+            canvas.setAttribute('height', '496');
+        } catch (e) {
+            // ignore if not allowed
+        }
 
         var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
         if (!gl) return;

@@ -684,8 +684,7 @@
                                     </div>
                                     <div class="ar-project-thumb">
                                         <a class="cursor-hide" href="portfolio-details-classic-stack.html">
-                                            <div class="saydi-ripple-bg"
-                                                style="background-image: url('assets/img/home-08/project/Saydi-web-thum.webp');
+                                            <div class="saydi-ripple-bg" style="background-image: url('assets/img/home-08/project/Saydi-web-thum.webp');
                                                        background-size: cover;
                                                        background-position: center;
                                                        width: 100%;
@@ -698,12 +697,17 @@
                             <div class="col-md-6">
                                 <div class="ar-project-item mb-60">
                                     <div class="ar-project-category d-flex align-items-center justify-content-between">
-                                        <span>Stylish Interior</span>
-                                        <i>2025</i>
+                                        <span>SotaTek Website</span>
+                                        <i>2026</i>
                                     </div>
                                     <div class="ar-project-thumb">
                                         <a class="cursor-hide" href="portfolio-details-classic-stack.html">
-                                            <img class="w-100" src="assets/img/home-08/project/project-2.jpg" alt="">
+                                            <div class="saydi-ripple-bg" style="background-image: url('assets/img/home-08/project/sotatek_detail.webp');
+                                                       background-size: cover;
+                                                       background-position: center;
+                                                       width: 100%;
+                                                       aspect-ratio: 680 / 496;">
+                                            </div>
                                         </a>
                                     </div>
                                 </div>
@@ -711,12 +715,19 @@
                             <div class="col-md-6">
                                 <div class="ar-project-item mb-60">
                                     <div class="ar-project-category d-flex align-items-center justify-content-between">
-                                        <span>Interior Transformation</span>
-                                        <i>2025</i>
+                                        <span>NFT-Marketplace</span>
+                                        <i>2026</i>
                                     </div>
-                                    <div class="ar-project-thumb">
+                                    <div class="ar-project-thumb ar-ripple-effect">
                                         <a class="cursor-hide" href="portfolio-details-classic-stack.html">
-                                            <img class="w-100" src="assets/img/home-08/project/project-3.jpg" alt="">
+                                            <img src="assets/img/home-08/project/NFT-market.jpg" alt="NFT project" style="display:none;">
+                                            <canvas width="680" height="496" style="position: absolute; inset: 0px; z-index: -1;"></canvas>
+                                            <div class="saydi-ripple-bg" style="background-image: url('assets/img/home-08/project/NFT-market.jpg');
+                                                       background-size: cover;
+                                                       background-position: center;
+                                                       width: 100%;
+                                                       aspect-ratio: 680 / 496;">
+                                            </div>
                                         </a>
                                     </div>
                                 </div>
@@ -724,12 +735,17 @@
                             <div class="col-md-6">
                                 <div class="ar-project-item mb-60">
                                     <div class="ar-project-category d-flex align-items-center justify-content-between">
-                                        <span>Interior Spaces</span>
+                                        <span>Meiko Website</span>
                                         <i>2025</i>
                                     </div>
                                     <div class="ar-project-thumb">
                                         <a class="cursor-hide" href="portfolio-details-classic-stack.html">
-                                            <img class="w-100" src="assets/img/home-08/project/project-4.jpg" alt="">
+                                            <div class="saydi-ripple-bg" style="background-image: url('assets/img/home-08/project/meiko.jpg');
+                                                       background-size: cover;
+                                                       background-position: center;
+                                                       width: 100%;
+                                                       aspect-ratio: 680 / 496;">
+                                            </div>
                                         </a>
                                     </div>
                                 </div>
@@ -1501,7 +1517,39 @@
 
     <!-- JS here -->
 
-    <!-- JS here -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.ar-project-thumb').forEach(function (container) {
+                var canvas = container.querySelector('canvas');
+                var img = container.querySelector('img');
+                if (!canvas || !img) return;
+                var ctx = canvas.getContext('2d');
+                var image = new Image();
+                image.crossOrigin = '';
+                image.onload = function () {
+                    var cw = canvas.width, ch = canvas.height;
+                    var iw = image.width, ih = image.height;
+                    var scale = Math.max(cw / iw, ch / ih);
+                    var nw = iw * scale, nh = ih * scale;
+                    var dx = (cw - nw) / 2, dy = (ch - nh) / 2;
+                    ctx.clearRect(0, 0, cw, ch);
+                    ctx.drawImage(image, dx, dy, nw, nh);
+                };
+                image.src = img.src;
+
+                function resizeCanvas() {
+                    var rect = container.getBoundingClientRect();
+                    // Keep aspect ratio 680x496 but scale to container width
+                    canvas.width = Math.round(rect.width);
+                    canvas.height = Math.round(rect.width * 496 / 680);
+                    if (image.complete) image.onload();
+                }
+
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+            });
+        });
+    </script>
 
 </body>
 
